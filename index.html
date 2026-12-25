@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>奇其 AI Lab｜AI 能力展示 · 定制工作台 · 轻应用开发与实战咨询</title>
+  <meta name="description" content="奇其（黄梦琪），达摩院认证高级人工智能训练师。专注 AI 落地咨询与培训、专属 Skill 与自动化工作流、垂直场景 AI 工作台、以及独立轻应用与小程序开发。" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --grid-line: rgba(24, 24, 27, 0.055);
+      --card: #ffffff;
+      --ink: #18181b;
+      --muted: #52525b;
+      --subtle: #71717a;
+      --accent: #facc15;
+      --accent-soft: #fef9c3;
+      --border: 2px solid #18181b;
+      --shadow: 4px 4px 0 #18181b;
+      --shadow-sm: 3px 3px 0 #18181b;
+      --shadow-lg: 6px 6px 0 #18181b;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --pill: 999px;
+      --max-w: 1140px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; color: inherit; background: none; border: none; }
+    img { max-width: 100%; display: block; }
+
+    .wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== Floating Pill Nav ===== */
+    .nav-shell {
+      position: sticky;
+      top: 16px;
+      z-index: 40;
+      display: flex;
+      justify-content: center;
+      padding: 16px 16px 0;
+    }
+    .nav-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: var(--border);
+      border-radius: var(--pill);
+      box-shadow: var(--shadow-sm);
+      padding: 8px 10px 8px 14px;
+      max-width: 720px;
+      width: 100%;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .brand-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      flex: none;
+    }
+    .footer-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      margin: 0 auto 10px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      padding: 6px 12px;
+      border-radius: var(--pill);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover {
+      background: #f4f4f5;
+      color: var(--ink);
+    }
+    .nav-links a.nav-cta {
+      background: var(--ink);
+      color: #fff;
+    }
+    .nav-links a.nav-cta:hover {
+      background: #27272a;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      padding: 56px 0 40px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 28px;
+      align-items: end;
+    }
+    .eyebrow-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 5px 12px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+    }
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 52px);
+      line-height: 1.18;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+    .highlight {
+      background: var(--accent);
+      padding: 0 10px 4px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+    .hero-desc {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 26px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      border: var(--border);
+      font-weight: 700;
+      font-size: 15px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-primary:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 var(--accent);
+    }
+    .btn-secondary {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-secondary:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow);
+      background: var(--accent-soft);
+    }
+
+    .hero-stats-card {
+      background: var(--card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+    }
+    .stat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px dashed #d4d4d8;
+      padding-bottom: 12px;
+    }
+    .stat-header strong { font-size: 15px; }
+    .status-pill {
+      font-size: 12px;
+      font-weight: 700;
+      background: #dcfce7;
+      color: #166534;
+      border: 1.5px solid #18181b;
+      padding: 2px 10px;
+      border-radius: var(--pill);
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+    .stat-item {
+      background: #fafaf9;
+      border: 1.5px solid #e4e4e7;
+      border-radius: 10px;
+      padding: 12px 6px;
+    }
+    .stat-num {
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--subtle);
+      margin-top: 2px;
+    }
+    .stat-foot {
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--accent-soft);
+      border: 1.5px solid #18181b;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-weight: 600;
+    }
+
+    /* ===== Section Common ===== */
+    section {
+      padding: 44px 0;
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--subtle);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .section-head h2 {
+      font-size: clamp(24px, 3vw, 30px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .section-note {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* ===== 4-Tier Service Ladder ===== */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .service-card {
+      background: var(--card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+    }
+    .service-card:hover {
+      transform: translate(-2px, -3px);
+      box-shadow: var(--shadow-lg);
+    }
+    .service-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .tier-num {
+      font-size: 12px;
+      font-weight: 900;
+      background: var(--ink);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .tier-target {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--subtle);
+    }
+    .service-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+    .service-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .service-delivery {
+      border-top: 1.5px dashed #e4e4e7;
+      padding-top: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .service-delivery strong {
+      color: var(--ink);
+      margin-right: 4px;
+    }
+
+    /* ===== Filter Bar ===== */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: var(--pill);
+      border: 1.5px solid #18181b;
+      background: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover {
+      background: #f4f4f5;
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #fff;
+      box-shadow: 2px 2px 0 var(--accent);
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: var(--border);
+      border-radius: var(--pill);
+      padding: 7px 14px;
+      box-shadow: 2px 2px 0 #18181b;
+      min-width: 220px;
+    }
+    .search-box input {
+      border: none;
+      outline: none;
+      font-size: 13.5px;
+      width: 100%;
+      background: transparent;
+    }
+
+    /* ===== Case Cards ===== */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .case-card {
+      background: var(--card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .case-card:hover {
+      transform: translate(-2px, -3px);
+      box-shadow: var(--shadow-lg);
+    }
+    .case-card.hidden { display: none; }
+
+    /* Real Screenshot Preview Stage */
+    .case-preview {
+      position: relative;
+      height: 196px;
+      background: #f4f4f5;
+      border-bottom: var(--border);
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .case-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.25s ease;
+    }
+    .case-preview:hover img {
+      transform: scale(1.03);
+    }
+    .case-preview:hover .zoom-hint {
+      opacity: 1;
+    }
+    .zoom-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(24, 24, 27, 0.88);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      opacity: 0.78;
+      transition: opacity 0.15s;
+    }
+
+    /* Mini UI Mockup Styles */
+    .mock-win {
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      border: 1.5px solid #18181b;
+      border-radius: 10px;
+      box-shadow: 3px 3px 0 rgba(24, 24, 27, 0.15);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      font-size: 10px;
+    }
+    .mock-bar {
+      height: 22px;
+      background: #18181b;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+      font-weight: 700;
+      font-size: 9.5px;
+    }
+    .mock-dots { display: flex; gap: 4px; }
+    .mock-dots span {
+      width: 6px; height: 6px; border-radius: 50%; background: #52525b;
+    }
+    .mock-dots span:first-child { background: #ef4444; }
+    .mock-dots span:nth-child(2) { background: #facc15; }
+    .mock-dots span:nth-child(3) { background: #22c55e; }
+    .mock-body {
+      flex: 1;
+      padding: 8px;
+      display: grid;
+      gap: 6px;
+      background: #fafafa;
+    }
+    .mock-row { display: flex; gap: 6px; align-items: center; }
+    .mock-chip {
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 9px;
+      border: 1px solid #18181b;
+    }
+    .mock-block {
+      background: #fff;
+      border: 1px solid #d4d4d8;
+      border-radius: 6px;
+      padding: 6px;
+    }
+    .mock-timeline {
+      height: 14px;
+      border-radius: 4px;
+      background: repeating-linear-gradient(90deg, #facc15 0 22px, #18181b 22px 24px, #93c5fd 24px 52px, #18181b 52px 54px);
+      border: 1px solid #18181b;
+    }
+    .mock-phone {
+      width: 112px;
+      height: 148px;
+      background: #fff;
+      border: 2px solid #18181b;
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #18181b;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mock-notch {
+      width: 34px; height: 4px; background: #18181b; border-radius: 99px; margin: 0 auto 2px;
+    }
+
+    /* Case Body */
+    .case-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      border: 1.5px solid #18181b;
+    }
+    .tag-consult { background: #ffedd5; color: #9a3412; }
+    .tag-skill { background: #ede9fe; color: #5b21b6; }
+    .tag-workbench { background: #dbeafe; color: #1d4ed8; }
+    .tag-app { background: #d1fae5; color: #047857; }
+
+    .case-body h3 {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .case-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      flex: 1;
+    }
+    .case-kv {
+      background: #fafaf9;
+      border: 1.5px solid #e4e4e7;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      display: grid;
+      gap: 4px;
+    }
+    .case-kv div { display: flex; gap: 8px; }
+    .case-kv strong { color: var(--ink); min-width: 34px; }
+    .case-kv span { color: var(--muted); }
+    .case-action {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 800;
+      background: #fff;
+      transition: background 0.14s, transform 0.14s;
+    }
+    .case-action:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* ===== Direct Access (Shop & Wiki) ===== */
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .resource-card {
+      background: var(--card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .resource-card:hover {
+      transform: translate(-2px, -3px);
+      box-shadow: var(--shadow-lg);
+    }
+    .resource-card.shop-card {
+      background: linear-gradient(180deg, #fffef5 0%, #ffffff 60%);
+    }
+    .resource-card.wiki-card {
+      background: linear-gradient(180deg, #f5f9ff 0%, #ffffff 60%);
+    }
+    .resource-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .resource-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: var(--border);
+      box-shadow: 2px 2px 0 #18181b;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      background: var(--accent);
+    }
+    .wiki-card .resource-icon {
+      background: #bfdbfe;
+    }
+    .resource-card h3 {
+      font-size: 20px;
+      font-weight: 900;
+      margin: 10px 0 6px;
+    }
+    .resource-card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .resource-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .resource-highlights span {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #f4f4f5;
+      border: 1px solid #d4d4d8;
+      color: var(--ink);
+    }
+    .pwd-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fafaf9;
+      border: 1.5px dashed #18181b;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+    .pwd-bar code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800;
+      font-size: 14px;
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid #18181b;
+    }
+    .pwd-copy-btn {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1.5px solid #18181b;
+      background: #fff;
+      transition: background 0.14s;
+    }
+    .pwd-copy-btn:hover { background: var(--accent); }
+    .resource-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ===== Certification ===== */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .cert-card {
+      background: var(--card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .cert-img-wrap {
+      border: var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: zoom-in;
+      background: #fafafa;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+    .cert-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      transition: transform 0.25s ease;
+    }
+    .cert-img-wrap:hover img {
+      transform: scale(1.02);
+    }
+    .cert-info h3 {
+      font-size: 22px;
+      font-weight: 900;
+      margin: 10px 0 12px;
+    }
+    .cert-info p {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .cert-points {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .cert-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .cert-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--accent);
+      border: 1.5px solid #18181b;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ===== Process ===== */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .step-card {
+      background: var(--card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 20px 18px;
+    }
+    .step-num {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 900;
+      background: var(--accent);
+      border: 1.5px solid #18181b;
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    .step-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .step-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* ===== Contact ===== */
+    .contact-box {
+      background: var(--ink);
+      color: #fff;
+      border: var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      padding: 36px 32px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .contact-box h2 {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+    .contact-box p {
+      color: #d4d4d8;
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+    .contact-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .contact-tags span {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: var(--pill);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f4f4f5;
+    }
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-yellow {
+      background: var(--accent);
+      color: var(--ink);
+      border: 2px solid #fff;
+      box-shadow: 3px 3px 0 #fff;
+    }
+    .btn-yellow:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 #fff;
+    }
+    .qr-placeholder {
+      background: #fff;
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      border: 2px solid var(--accent);
+    }
+    .qr-box {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 10px;
+      border: 2px dashed #a1a1aa;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      color: var(--subtle);
+      background: #fafafa;
+      padding: 10px;
+    }
+    .qr-placeholder strong { font-size: 14px; display: block; }
+    .qr-placeholder small { font-size: 12px; color: var(--subtle); }
+
+    footer {
+      text-align: center;
+      padding: 28px 0 48px;
+      font-size: 13px;
+      color: var(--subtle);
+    }
+
+    /* ===== Lightbox Modal ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-dialog {
+      background: #fff;
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: 8px 8px 0 var(--accent);
+      max-width: 780px;
+      width: 100%;
+      max-height: 90vh;
+      overflow: auto;
+      padding: 20px;
+    }
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .modal-top strong { font-size: 17px; }
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: var(--border);
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      background: #fff;
+    }
+    .modal-close:hover { background: var(--accent); }
+    .modal-body img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1.5px solid #e4e4e7;
+    }
+    .modal-caption {
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 980px) {
+      .hero-grid, .cert-grid, .contact-box, .resource-grid { grid-template-columns: 1fr; }
+      .service-grid, .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .cases-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      .service-grid, .process-grid, .cases-grid { grid-template-columns: 1fr; }
+      .contact-box { padding: 26px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Navigation -->
+  <div class="nav-shell">
+    <nav class="nav-pill" aria-label="主导航">
+      <a class="brand" href="#">
+        <img class="brand-logo" src="assets/logo.svg" alt="奇其 AI Lab 标志" width="30" height="30" />
+        <span>奇其 AI Lab</span>
+      </a>
+      <div class="nav-links">
+        <a href="#services">能力地图</a>
+        <a href="#cases">实战案例</a>
+        <a href="#resources">代充与知识库</a>
+        <a href="#cert">证书背书</a>
+        <a href="#contact" class="nav-cta">预约咨询 ↗</a>
+      </div>
+    </nav>
+  </div>
+
+  <main class="wrap">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow-badge"><span class="eyebrow-dot"></span>QIQI AI LAB · 个人与企业 AI 落地</div>
+          <h1>我是奇其，把 AI 做成<br><span class="highlight">拿来就能用的工具</span></h1>
+          <p class="hero-desc">
+            达摩院认证高级人工智能训练师。从业务诊断与实战培训，到专属 Skill、行业定制工作台、视频包装台，再到可直接上线的轻应用与小程序——不讲空概念，只交付跑得通的结果。
+          </p>
+          <div class="hero-actions">
+            <a href="#cases" class="btn btn-primary">查看实战案例 ↓</a>
+            <a href="#contact" class="btn btn-secondary">聊聊你的需求 ↗</a>
+          </div>
+        </div>
+
+        <aside class="hero-stats-card">
+          <div class="stat-header">
+            <strong>当前可承接合作</strong>
+            <span class="status-pill">● 开放预约</span>
+          </div>
+          <div class="stat-row">
+            <div class="stat-item">
+              <div class="stat-num">4层</div>
+              <div class="stat-label">递进式能力</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">20+</div>
+              <div class="stat-label">已落地工具</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">高级</div>
+              <div class="stat-label">达摩院认证</div>
+            </div>
+          </div>
+          <div class="stat-foot">
+            面向个人提效陪跑 &amp; 老板/团队定制开发，均支持先聊场景再定方案。
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 01-04 Service Ladder -->
+    <section id="services">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">SERVICE LADDER / 能力地图</div>
+          <h2>从轻到重，4 层递进式 AI 交付</h2>
+        </div>
+        <div class="section-note">点击任意卡片，自动筛选下方对应案例 ↓</div>
+      </div>
+
+      <div class="service-grid">
+        <article class="service-card" data-jump-filter="consult">
+          <div>
+            <div class="service-meta">
+              <span class="tier-num">01</span>
+              <span class="tier-target">个人 · 团队</span>
+            </div>
+            <h3>AI 诊断咨询与实战培训</h3>
+            <p>先理清业务卡点，再手把手带上手。解决“知道 AI 很强，但不知道怎么装进自己工作流”的问题。</p>
+          </div>
+          <div class="service-delivery"><strong>交付</strong>诊断方案 / 企业内训 / 1v1 陪跑</div>
+        </article>
+
+        <article class="service-card" data-jump-filter="skill">
+          <div>
+            <div class="service-meta">
+              <span class="tier-num">02</span>
+              <span class="tier-target">单点提效</span>
+            </div>
+            <h3>专属 AI Skill 与自动化工作流</h3>
+            <p>把高频重复的动作（选题、摘要、写稿、定时巡检）封装成可反复调用的自动化流程。</p>
+          </div>
+          <div class="service-delivery"><strong>交付</strong>可复用 Skill / 自动化脚本流</div>
+        </article>
+
+        <article class="service-card" data-jump-filter="workbench">
+          <div>
+            <div class="service-meta">
+              <span class="tier-num">03</span>
+              <span class="tier-target">核心王牌</span>
+            </div>
+            <h3>垂直场景 AI 工作台</h3>
+            <p>把“素材 → 生产 → 视频包装 → 运营管理”整条业务链装进一个顺手的桌面端或 Web 操作台。</p>
+          </div>
+          <div class="service-delivery"><strong>交付</strong>Mac/Web 定制工作台 + 操作手册</div>
+        </article>
+
+        <article class="service-card" data-jump-filter="app">
+          <div>
+            <div class="service-meta">
+              <span class="tier-num">04</span>
+              <span class="tier-target">对外产品</span>
+            </div>
+            <h3>独立轻应用与商业小程序</h3>
+            <p>不只做内部提效，直接把你的业务想法做成能上线、能获客、面向终端用户的完整产品。</p>
+          </div>
+          <div class="service-delivery"><strong>交付</strong>微信小程序 / 独立 Web 工具站</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Cases Shelf -->
+    <section id="cases">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">SELECTED CASES / 实战案例货架</div>
+          <h2>每一个能力，都有真实跑通的作品</h2>
+        </div>
+        <div class="section-note">全部为真实落地项目实机截图，点击任意图片可放大查看细节</div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-tabs" role="tablist">
+          <button class="filter-btn active" data-filter="all">全部案例 (8)</button>
+          <button class="filter-btn" data-filter="consult">01 咨询与培训</button>
+          <button class="filter-btn" data-filter="skill">02 Skill 与工作流</button>
+          <button class="filter-btn" data-filter="workbench">03 垂直工作台</button>
+          <button class="filter-btn" data-filter="app">04 轻应用与小程序</button>
+        </div>
+        <label class="search-box">
+          <span>🔍</span>
+          <input id="caseSearch" type="text" placeholder="搜索案例关键词，如 视频 / 小程序..." />
+        </label>
+      </div>
+
+      <div class="cases-grid" id="casesGrid">
+
+        <!-- Case 1: 01 Consult -->
+        <article class="case-card" data-cat="consult" data-keywords="企业 豆包 培训 内训 咨询">
+          <div class="case-preview" data-modal-title="企业豆包 AI 实战培训" data-modal-desc="围绕企业真实岗位任务设计课程，现场带员工把高频工作拆解为可执行的 AI 提效流程（图为企业经营周报实跑成果）。">
+            <img src="assets/cases/case-01-training.png" alt="企业豆包 AI 实战培训实跑成果" loading="lazy" />
+            <span class="zoom-hint">点击放大 ↗</span>
+          </div>
+          <div class="case-body">
+            <span class="tag tag-consult">01 咨询与培训</span>
+            <h3>企业豆包 AI 实战培训</h3>
+            <p class="case-desc">面向企业团队开展落地型 AI 培训，不讲枯燥理论，直接拿岗位真实任务现场拆解、演示并带队实操。</p>
+            <div class="case-kv">
+              <div><strong>给谁</strong><span>希望团队快速用上 AI 的企业与负责人</span></div>
+              <div><strong>交付</strong><span>定制课件 + 现场实操 + 岗位提效模板</span></div>
+            </div>
+            <a href="#contact" class="case-action">预约企业培训 / 咨询 →</a>
+          </div>
+        </article>
+
+        <!-- Case 2: 01 Consult -->
+        <article class="case-card" data-cat="consult" data-keywords="1v1 陪跑 知识库 个人 提效 咨询 六类业务">
+          <div class="case-preview" data-modal-title="1v1 AI 提效陪跑与业务诊断工作台" data-modal-desc="将一人公司与团队的六类常见业务做成可点击的诊断工作台，让需求讨论有具体界面，手把手陪跑落地。">
+            <img src="assets/cases/case-02-consult.png" alt="六类业务诊断与 1v1 陪跑工作台" loading="lazy" />
+            <span class="zoom-hint">点击放大 ↗</span>
+          </div>
+          <div class="case-body">
+            <span class="tag tag-consult">01 咨询与培训</span>
+            <h3>1v1 AI 提效陪跑与业务诊断</h3>
+            <p class="case-desc">针对超级个体、创作者或业务主管，梳理个人工作流，把经验沉淀为可随时调用的 AI 知识库与助手。</p>
+            <div class="case-kv">
+              <div><strong>给谁</strong><span>想系统掌握 AI 工作流的个人与创作者</span></div>
+              <div><strong>交付</strong><span>1v1 诊断 + 知识库架构 + 跑通陪跑</span></div>
+            </div>
+            <a href="#contact" class="case-action">了解 1v1 陪跑 →</a>
+          </div>
+        </article>
+
+        <!-- Case 3: 02 Skill -->
+        <article class="case-card" data-cat="skill" data-keywords="房产 科普 视频 skill 工作流 脚本">
+          <div class="case-preview" data-modal-title="房产科普视频 Skill" data-modal-desc="把房产科普稿、素材组织、信息卡片与视频渲染沉淀为可重复使用的专属 AI Skill。">
+            <img src="assets/cases/case-03-skill-house.jpg" alt="房产科普视频 Skill 实机截图" loading="lazy" />
+            <span class="zoom-hint">点击放大 ↗</span>
+          </div>
+          <div class="case-body">
+            <span class="tag tag-skill">02 Skill 与工作流</span>
+            <h3>房产科普视频 Skill</h3>
+            <p class="case-desc">将房产垂直领域的选题逻辑、专业表达与口播节奏固化成专属 Skill，新手也能稳定输出高完播脚本。</p>
+            <div class="case-kv">
+              <div><strong>给谁</strong><span>房产博主、中介团队、垂直行业 IP</span></div>
+              <div><strong>交付</strong><span>可复用的专属 AI Skill + 使用文档</span></div>
+            </div>
+            <a href="#contact" class="case-action">定制你的行业 Skill →</a>
+          </div>
+        </article>
+
+        <!-- Case 4: 02 Skill -->
+        <article class="case-card" data-cat="skill" data-keywords="飞书 摘要 自动化 定时任务 看板 工作流">
+          <div class="case-preview" data-modal-title="飞书精选内容与自动摘要工作流" data-modal-desc="自动抓取行业要闻与落地案例，经 AI 提炼重点后定时推送到飞书，实现零人工干预的每日情报同步。">
+            <img src="assets/cases/case-04-feishu.png" alt="飞书自动摘要工作流实机截图" loading="lazy" />
+            <span class="zoom-hint">点击放大 ↗</span>
+          </div>
+          <div class="case-body">
+            <span class="tag tag-skill">02 Skill 与工作流</span>
+            <h3>飞书自动摘要流 &amp; 定时任务看板</h3>
+            <p class="case-desc">自动抓取行业资讯与消息，AI 提炼核心要点后按时推送到飞书，配合统一任务看板实时掌握运行状态。</p>
+            <div class="case-kv">
+              <div><strong>给谁</strong><span>需要每日情报同步的老板与信息密集型团队</span></div>
+              <div><strong>交付</strong><span>自动化工作流 + 定时调度监控面板</span></div>
+            </div>
+            <a href="#contact" class="case-action">搭建自动化工作流 →</a>
+          </div>
+        </article>
+
+        <!-- Case 5: 03 Workbench -->
+        <article class="case-card" data-cat="workbench" data-keywords="房地产 视频 包装 工作台 mac 桌面 剪辑">
+          <div class="case-preview" data-modal-title="房地产视频包装工作台（Mac 桌面端）" data-modal-desc="将中文口播稿自动拆成镜头、匹配素材与画面模板，并在本机一键渲染输出短视频成片。">
+            <img src="assets/cases/case-05-video-workbench.png" alt="房地产视频包装工作台 Mac 版实机截图" loading="lazy" />
+            <span class="zoom-hint">点击放大 ↗</span>
+          </div>
+          <div class="case-body">
+            <span class="tag tag-workbench">03 垂直工作台</span>
+            <h3>房地产视频包装工作台（Mac 版）</h3>
+            <p class="case-desc">把口播粗剪、重点词卡、信息动效与字幕包装收进一个桌面端工具，大幅压缩单条短视频的后期制作时间。</p>
+            <div class="case-kv">
+              <div><strong>给谁</strong><span>高频日更的房产 IP、MCN 与自媒体团队</span></div>
+              <div><strong>交付</strong><span>Mac 独立桌面应用 + 定制包装模板</span></div>
+            </div>
+            <a href="#contact" class="case-action">定制视频包装台 →</a>
+          </div>
+        </article>
+
+        <!-- Case 6: 03 Workbench -->
+        <article class="case-card" data-cat="workbench" data-keywords="医生 内容 运营 护理 工作台 垂直 行业">
+          <div class="case-preview" data-modal-title="医生内容运营工作台" data-modal-desc="把内容洞察、视频转写、医生资料和朋友圈周计划组织在同一界面，大幅降低医疗 IP 的内容运营成本。">
+            <img src="assets/cases/case-06-doctor.png" alt="医生内容运营工作台实机截图" loading="lazy" />
+            <span class="zoom-hint">点击放大 ↗</span>
+          </div>
+          <div class="case-body">
+            <span class="tag tag-workbench">03 垂直工作台</span>
+            <h3>医生内容运营工作台</h3>
+            <p class="case-desc">面向医疗健康创作者的垂直运营面板，串联科普选题、专业表达转化、合规预检与发布排期全流程。</p>
+            <div class="case-kv">
+              <div><strong>给谁</strong><span>医生 IP、医疗机构与垂直内容代运营团队</span></div>
+              <div><strong>交付</strong><span>定制 Web 运营工作台 + 行业知识库</span></div>
+            </div>
+            <a href="#contact" class="case-action">定制行业工作台 →</a>
+          </div>
+        </article>
+
+        <!-- Case 7: 03 Workbench -->
+        <article class="case-card" data-cat="workbench" data-keywords="小红书 爆款 选题 多平台 工作台 雷达">
+          <div class="case-preview" data-modal-title="小红书爆款选题工作台" data-modal-desc="从账号定位、爆款选题规划到逐字稿生成一站式打通，让内容团队每天打开面板就知道拍什么。">
+            <img src="assets/cases/case-07-xhs.png" alt="小红书爆款选题工作台实机截图" loading="lazy" />
+            <span class="zoom-hint">点击放大 ↗</span>
+          </div>
+          <div class="case-body">
+            <span class="tag tag-workbench">03 垂直工作台</span>
+            <h3>小红书爆款选题工作台</h3>
+            <p class="case-desc">把对标监控、低粉爆款筛选、标题结构拆解收进一块看板，彻底告别每天盲目找选题的焦虑。</p>
+            <div class="case-kv">
+              <div><strong>给谁</strong><span>小红书博主、品牌内容团队、电商运营</span></div>
+              <div><strong>交付</strong><span>选题雷达工作台 + 自动拆解流程</span></div>
+            </div>
+            <a href="#contact" class="case-action">了解同款工作台 →</a>
+          </div>
+        </article>
+
+        <!-- Case 8: 04 App -->
+        <article class="case-card" data-cat="app" data-keywords="果邻 小助手 型格 小程序 便签 轻应用 工具">
+          <div class="case-preview" data-modal-title="果邻小助手 & 商业轻应用矩阵" data-modal-desc="水果店随拍配文与海报工具：拍一张水果照片，自动把商品介绍、社群配文和分享海报一起整理好。">
+            <img src="assets/cases/case-08-guolin.png" alt="果邻小助手实机截图" loading="lazy" />
+            <span class="zoom-hint">点击放大 ↗</span>
+          </div>
+          <div class="case-body">
+            <span class="tag tag-app">04 轻应用与小程序</span>
+            <h3>果邻小助手 / 门店与轻量工具矩阵</h3>
+            <p class="case-desc">覆盖本地商业小程序（果邻小助手、型格 SALON）与独立轻工具（DAY 便签、图文卡片编辑器），从设计到上线全链路交付。</p>
+            <div class="case-kv">
+              <div><strong>给谁</strong><span>实体门店老板、独立开发者、想做小产品的创业者</span></div>
+              <div><strong>交付</strong><span>可上线小程序 / Web 工具站 + 源码部署</span></div>
+            </div>
+            <a href="#contact" class="case-action">定制小程序 / 轻应用 →</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Direct Access: Shop & Knowledge Base -->
+    <section id="resources">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">DIRECT ACCESS / 常用资源直达</div>
+          <h2>代充站 &amp; 对外 AI 知识库</h2>
+        </div>
+        <div class="section-note">除了定制开发与咨询，你也可以直接使用我的工具站与公开知识库</div>
+      </div>
+
+      <div class="resource-grid">
+        <!-- Shop Card -->
+        <article class="resource-card shop-card">
+          <div>
+            <div class="resource-top">
+              <div class="resource-icon">🛒</div>
+              <span class="status-pill">● 稳定在线</span>
+            </div>
+            <h3>奇其 AI 代充与工具站</h3>
+            <p>解决海外 AI 工具订阅与充值难题，正规渠道、省心稳定，遇到问题可直接微信找我对接售后。</p>
+            <div class="resource-highlights">
+              <span>主流 AI 会员代充</span>
+              <span>省心免折腾</span>
+              <span>奇其本人售后</span>
+            </div>
+          </div>
+          <div class="resource-actions">
+            <a href="https://qiqiaishop.top" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">前往代充站 qiqiaishop.top ↗</a>
+          </div>
+        </article>
+
+        <!-- Feishu Wiki Card -->
+        <article class="resource-card wiki-card">
+          <div>
+            <div class="resource-top">
+              <div class="resource-icon">📚</div>
+              <span class="tag tag-workbench">对外公开分享</span>
+            </div>
+            <h3>奇其的 AI 实战知识库（飞书）</h3>
+            <p>持续更新我的 AI 工具实测、工作流拆解、提示词方法论与实战笔记，欢迎随时查阅收藏。</p>
+            <div class="resource-highlights">
+              <span>AI 工具指南</span>
+              <span>实战工作流</span>
+              <span>持续更新</span>
+            </div>
+          </div>
+          <div style="display:grid;gap:10px;">
+            <div class="pwd-bar">
+              <span>访问密码：<code>K2&amp;81737</code></span>
+              <button type="button" class="pwd-copy-btn" id="copyWikiPwdBtn">复制密码</button>
+            </div>
+            <a href="https://my.feishu.cn/wiki/Kvffw1qg3ijkDckndMScYXaZnRd?from=from_copylink" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width:100%;">打开飞书 AI 知识库 ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Certification & Endorsement -->
+    <section id="cert">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">CERTIFICATION / 证书与背书</div>
+          <h2>专业认证 + 真实一线工程落地</h2>
+        </div>
+      </div>
+
+      <div class="cert-grid">
+        <div class="cert-card">
+          <div class="cert-img-wrap" id="certTriggerAit" title="点击放大查看证书原图">
+            <img src="assets/cert-ait.jpg" alt="黄梦琪 - 阿里巴巴达摩院人工智能训练师高级证书" />
+          </div>
+          <div class="cert-info">
+            <span class="tag tag-consult">达摩院 · 高级认证</span>
+            <h3>人工智能训练师（高级）</h3>
+            <p>
+              阿里巴巴达摩院（机器智能技术事业部）与阿里云智能服务事业部联合考核颁证（编号：AIT261004024229000133）。
+            </p>
+            <ul class="cert-points">
+              <li><span class="cert-check">✓</span><span>既懂大模型能力边界，更懂真实业务里的落地细节</span></li>
+              <li><span class="cert-check">✓</span><span>覆盖小程序、Mac 桌面端、Web 工作台与自动化流全栈交付</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cert-card">
+          <div class="cert-img-wrap" id="certTriggerFde" title="点击放大查看证书原图">
+            <img src="assets/cert-fde.jpg" alt="黄梦琪 - 飞书生态 FDE - AI 交付工程师证书" />
+          </div>
+          <div class="cert-info">
+            <span class="tag tag-workbench">飞书生态 · 专业认证</span>
+            <h3>飞书生态 FDE - AI 交付工程师</h3>
+            <p>
+              飞书生态专业能力认证（编号：ECO-AI-FDE-202611387，颁发日期 2026/12/17），具备企业级 AI 业务交付与飞书生态集成能力。
+            </p>
+            <ul class="cert-points">
+              <li><span class="cert-check">✓</span><span>擅长企业级 AI 落地培训、飞书自动化流与知识库协作</span></li>
+              <li><span class="cert-check">✓</span><span>坚持“先跑通最小可用版本”，拒绝华而不实的 PPT 方案</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cooperation Process -->
+    <section id="process">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">HOW WE WORK / 咨询与合作步骤</div>
+          <h2>如果一起做，怎么开始？</h2>
+        </div>
+        <div class="section-note">流程透明，先对齐预期再动手</div>
+      </div>
+
+      <div class="process-grid">
+        <div class="step-card">
+          <span class="step-num">STEP 01</span>
+          <h3>需求沟通与诊断</h3>
+          <p>花 15~30 分钟聊清楚你当前的业务卡点、想做成的样子，判断用哪一层方案最划算。</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">STEP 02</span>
+          <h3>明确方案与报价</h3>
+          <p>给出清晰的交付清单、周期与费用区间，不藏隐性成本，确认后再正式启动。</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">STEP 03</span>
+          <h3>敏捷开发与演示</h3>
+          <p>快速做出可交互的 Demo 或首版工具，过程中随时按你的真实使用习惯微调。</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">STEP 04</span>
+          <h3>交付上线与陪跑</h3>
+          <p>完成部署上线并附带使用说明，手把手带到你或团队真正用起来。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="contact-box">
+        <div>
+          <h2>说说你想用 AI 做成什么事</h2>
+          <p>不管是想给团队做一场能落地的 AI 培训、把重复工作做成自动化工作台，还是想把脑子里的想法做成小程序——欢迎直接来聊。</p>
+          <div class="contact-tags">
+            <span>备注：AI 咨询/陪跑</span>
+            <span>备注：定制工作台/Skill</span>
+            <span>备注：小程序/轻应用开发</span>
+          </div>
+          <div class="contact-actions">
+            <button class="btn btn-yellow" id="copyWechatBtn">复制微信号联系 →</button>
+            <a href="#cases" class="btn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.4);">再看看案例 ↑</a>
+          </div>
+        </div>
+
+        <div class="qr-placeholder">
+          <div class="qr-box" style="padding:4px;border:1.5px solid #18181b;background:#fff;">
+            <img src="assets/wechat-qr.jpg" alt="奇其微信二维码" style="width:100%;height:100%;object-fit:contain;border-radius:6px;" />
+          </div>
+          <strong>微信扫码直接联系奇其</strong>
+          <small>微信号：qq1140089（添加请备注需求）</small>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <img class="footer-logo" src="assets/logo.svg" alt="奇其 AI Lab 标志" width="34" height="34" />
+    © 2026 奇其 AI Lab · 用 AI 把好想法变成真实可用的产品
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-top">
+        <strong id="modalTitle">预览</strong>
+        <button class="modal-close" id="modalClose" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <p class="modal-caption" id="modalCaption"></p>
+    </div>
+  </div>
+
+  <script>
+    // 1. Filter & Search
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const caseCards = document.querySelectorAll('.case-card');
+    const searchInput = document.getElementById('caseSearch');
+    let currentFilter = 'all';
+
+    function applyFilters() {
+      const kw = searchInput.value.trim().toLowerCase();
+      caseCards.forEach(card => {
+        const cat = card.dataset.cat;
+        const text = (card.innerText + ' ' + (card.dataset.keywords || '')).toLowerCase();
+        const matchCat = currentFilter === 'all' || cat === currentFilter;
+        const matchKw = !kw || text.includes(kw);
+        card.classList.toggle('hidden', !(matchCat && matchKw));
+      });
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener('input', applyFilters);
+
+    // Clicking service card jumps to cases and filters
+    document.querySelectorAll('[data-jump-filter]').forEach(card => {
+      card.addEventListener('click', () => {
+        const target = card.dataset.jumpFilter;
+        const btn = document.querySelector(`.filter-btn[data-filter="${target}"]`);
+        if (btn) btn.click();
+        document.getElementById('cases').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // 2. Lightbox Modal for Cert & Cases
+    const backdrop = document.getElementById('modalBackdrop');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const modalCaption = document.getElementById('modalCaption');
+    const modalClose = document.getElementById('modalClose');
+
+    function openModal(title, htmlContent, caption) {
+      modalTitle.textContent = title;
+      modalBody.innerHTML = htmlContent;
+      modalCaption.textContent = caption || '';
+      backdrop.classList.add('open');
+    }
+
+    function closeModal() {
+      backdrop.classList.remove('open');
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', e => {
+      if (e.target === backdrop) closeModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    document.getElementById('certTriggerAit').addEventListener('click', () => {
+      openModal(
+        '阿里巴巴达摩院 · 人工智能训练师证书（高级）',
+        '<img src="assets/cert-ait.jpg" alt="人工智能训练师证书" />',
+        '证书编号：AIT261004024229000133 · 颁证机构：达摩院-机器智能技术事业部 / 阿里云智能服务事业部'
+      );
+    });
+
+    document.getElementById('certTriggerFde').addEventListener('click', () => {
+      openModal(
+        '飞书生态专业能力认证 · FDE - AI 交付工程师',
+        '<img src="assets/cert-fde.jpg" alt="飞书生态 FDE - AI 交付工程师证书" />',
+        '证书编号：ECO-AI-FDE-202611387 · 颁发日期：2026/12/17 · 有效期至：2027/12/31'
+      );
+    });
+
+    document.querySelectorAll('.case-preview').forEach(preview => {
+      preview.addEventListener('click', () => {
+        const img = preview.querySelector('img');
+        if (!img) return;
+        openModal(
+          preview.dataset.modalTitle || '案例预览',
+          `<img src="${img.getAttribute('src')}" alt="${img.getAttribute('alt') || ''}" />`,
+          preview.dataset.modalDesc || ''
+        );
+      });
+    });
+
+    // 3. Copy WeChat ID
+    const WECHAT_ID = 'qq1140089';
+    document.getElementById('copyWechatBtn').addEventListener('click', async function () {
+      try {
+        await navigator.clipboard.writeText(WECHAT_ID);
+        this.textContent = '已复制微信号 ✓';
+        setTimeout(() => { this.textContent = '复制微信号联系 →'; }, 2200);
+      } catch {
+        alert('微信号：' + WECHAT_ID);
+      }
+    });
+
+    // 4. Copy Feishu Wiki Password
+    const WIKI_PWD = 'K2&81737';
+    const copyWikiPwdBtn = document.getElementById('copyWikiPwdBtn');
+    if (copyWikiPwdBtn) {
+      copyWikiPwdBtn.addEventListener('click', async function () {
+        try {
+          await navigator.clipboard.writeText(WIKI_PWD);
+          this.textContent = '已复制 ✓';
+          setTimeout(() => { this.textContent = '复制密码'; }, 2000);
+        } catch {
+          alert('知识库访问密码：' + WIKI_PWD);
+        }
+      });
+    }
+  </script>
+</body>
+</html>
